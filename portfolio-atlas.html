@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaurav Tiwari — Data & Business Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #f7f5f0;
+  --bg2:       #f0ede6;
+  --bg3:       #e8e4db;
+  --white:     #ffffff;
+  --forest:    #2c4a3e;
+  --forest2:   #1e3329;
+  --forest3:   #3d6456;
+  --sage:      #7a9e8e;
+  --sage-l:    #a8c4b6;
+  --sage-bg:   rgba(122,158,142,.10);
+  --sage-bg2:  rgba(122,158,142,.18);
+  --stone:     #5c5a54;
+  --stone2:    #888480;
+  --stone3:    #b0ada6;
+  --ink:       #1c1e1b;
+  --rule:      #dedad2;
+  --rule2:     #ccc9c0;
+  --gold:      #b8962a;
+  --gold-bg:   rgba(184,150,42,.09);
+  --fp: 'Cormorant Garamond', Georgia, serif;
+  --fb: 'Jost', sans-serif;
+  --fm: 'DM Mono', monospace;
+  --panel: 260px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: var(--fb); font-size: 16px; line-height: 1.65; overflow-x: hidden; }
+
+/* subtle paper grain */
+body::before {
+  content: '';
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity: 1;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .9rem 2.8rem;
+  border-bottom: 1px solid var(--rule);
+  background: rgba(247,245,240,.95);
+  backdrop-filter: blur(18px);
+}
+.nav-logo {
+  font-family: var(--fp); font-size: 1.35rem; font-weight: 600;
+  color: var(--forest); letter-spacing: .02em; font-style: italic;
+}
+.nav-links { display: flex; gap: 2.2rem; list-style: none; }
+.nav-links a {
+  font-family: var(--fb); font-size: .78rem; font-weight: 400;
+  color: var(--stone); text-decoration: none;
+  letter-spacing: .06em; text-transform: uppercase;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--forest); }
+.nav-cta {
+  font-family: var(--fm); font-size: .68rem; color: var(--white);
+  background: var(--forest); padding: .42rem 1.1rem;
+  text-decoration: none; letter-spacing: .06em;
+  transition: background .2s;
+}
+.nav-cta:hover { background: var(--forest2); }
+
+/* ── HERO ── */
+#hero {
+  position: relative; min-height: 100vh;
+  display: grid; grid-template-columns: 1fr var(--panel);
+  overflow: hidden; z-index: 1;
+}
+.hero-main {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 9rem 4rem 5rem 2.8rem;
+  border-right: 1px solid var(--rule);
+  position: relative;
+}
+/* topographic lines overlay */
+.hero-main::after {
+  content: '';
+  position: absolute; top: 0; right: -1px; width: 120px; height: 100%;
+  background: linear-gradient(to right, transparent, var(--bg));
+  pointer-events: none;
+}
+.hero-panel {
+  background: var(--forest);
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 9rem 1.8rem 2rem;
+  position: relative; overflow: hidden;
+}
+.hero-panel::before {
+  content: 'GT';
+  position: absolute; bottom: -1.5rem; right: -1rem;
+  font-family: var(--fp); font-size: 12rem; font-weight: 700; font-style: italic;
+  color: rgba(255,255,255,.05); line-height: 1; pointer-events: none;
+}
+/* subtle topo rings on panel */
+.hero-panel::after {
+  content: '';
+  position: absolute; top: 20%; left: -60px;
+  width: 280px; height: 280px; border-radius: 50%;
+  border: 40px solid rgba(255,255,255,.03);
+  box-shadow: 0 0 0 30px rgba(255,255,255,.02), 0 0 0 60px rgba(255,255,255,.015);
+  pointer-events: none;
+}
+
+.hero-tag {
+  font-family: var(--fm); font-size: .68rem; color: var(--sage);
+  letter-spacing: .16em; text-transform: uppercase; margin-bottom: 1.6rem;
+  opacity: 0; animation: fadeUp .6s ease forwards .2s;
+}
+.hero-name {
+  font-family: var(--fp); font-size: clamp(3.8rem, 8vw, 7.5rem);
+  font-weight: 700; line-height: .9; color: var(--ink);
+  margin-bottom: .6rem; letter-spacing: -.01em;
+  opacity: 0; animation: fadeUp .7s ease forwards .35s;
+}
+.hero-name em { color: var(--forest); font-style: italic; display: block; }
+.hero-rule {
+  width: 52px; height: 2px; background: var(--sage);
+  margin: 1.8rem 0;
+  opacity: 0; animation: fadeUp .6s ease forwards .5s;
+}
+.hero-sub {
+  font-size: .97rem; font-weight: 300; color: var(--stone);
+  max-width: 500px; line-height: 1.85;
+  opacity: 0; animation: fadeUp .7s ease forwards .62s;
+}
+.hero-stats {
+  display: flex; gap: 2.8rem; margin-top: 3.5rem;
+  padding-top: 2rem; border-top: 1px solid var(--rule2);
+  flex-wrap: wrap;
+  opacity: 0; animation: fadeUp .7s ease forwards .8s;
+}
+.stat { display: flex; flex-direction: column; gap: .2rem; }
+.stat-n {
+  font-family: var(--fp); font-size: 2.8rem; font-weight: 600;
+  color: var(--forest); line-height: 1;
+}
+.stat-n sup { font-size: 1.2rem; vertical-align: super; }
+.stat-l { font-family: var(--fm); font-size: .62rem; color: var(--stone2); text-transform: uppercase; letter-spacing: .1em; }
+
+.panel-status {
+  display: inline-block; font-family: var(--fm); font-size: .6rem;
+  color: var(--sage-l); border: 1px solid rgba(168,196,182,.3);
+  padding: .28rem .7rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 1.4rem;
+}
+.panel-roles {
+  font-family: var(--fp); font-size: 1.1rem; font-style: italic;
+  color: rgba(255,255,255,.65); line-height: 1.9; margin-bottom: 2rem;
+}
+.panel-loc {
+  font-family: var(--fm); font-size: .65rem; color: rgba(255,255,255,.3);
+  letter-spacing: .08em; text-transform: uppercase; margin-bottom: .4rem;
+}
+.panel-loc-val {
+  font-family: var(--fb); font-size: .88rem; color: rgba(255,255,255,.5);
+  margin-bottom: 2.5rem;
+}
+.panel-contact-links { display: flex; flex-direction: column; gap: .55rem; }
+.panel-link {
+  font-family: var(--fb); font-size: .78rem; color: rgba(255,255,255,.42);
+  text-decoration: none; display: flex; align-items: center; gap: .5rem;
+  padding: .5rem .7rem; border: 1px solid rgba(255,255,255,.07);
+  transition: all .2s;
+}
+.panel-link:hover { color: var(--sage-l); border-color: rgba(168,196,182,.25); background: rgba(255,255,255,.04); }
+.panel-link span { font-family: var(--fm); font-size: .6rem; color: var(--sage); margin-right: .2rem; }
+
+/* ── TICKER ── */
+.ticker-wrap {
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  overflow: hidden; padding: .5rem 0; background: var(--bg2);
+  position: relative; z-index: 1;
+}
+.ticker-inner { display: flex; gap: 4rem; animation: tick 38s linear infinite; white-space: nowrap; }
+.t-item { font-family: var(--fm); font-size: .65rem; color: var(--stone2); letter-spacing: .05em; display: flex; align-items: center; gap: .5rem; }
+.t-sep { color: var(--rule2); }
+.t-val { color: var(--sage); }
+
+/* ── SECTIONS ── */
+section { position: relative; z-index: 1; padding: 5.5rem 2.8rem; }
+.sec-hd {
+  display: grid; grid-template-columns: auto 1fr auto;
+  align-items: center; gap: 1.4rem;
+  margin-bottom: 3.8rem; padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--rule);
+}
+.sec-n { font-family: var(--fm); font-size: .65rem; color: var(--sage); letter-spacing: .12em; }
+.sec-t {
+  font-family: var(--fp); font-size: clamp(2rem, 4.2vw, 3.6rem);
+  font-weight: 600; font-style: italic; color: var(--ink);
+  letter-spacing: -.01em; line-height: 1;
+}
+.sec-rule { height: 1px; background: var(--rule); }
+
+/* ── ABOUT ── */
+#about { background: var(--white); }
+.about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 5rem; align-items: start; }
+.bio { font-size: .95rem; font-weight: 300; color: var(--stone); line-height: 1.92; }
+.bio strong { color: var(--ink); font-weight: 500; }
+.certs { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .45rem; }
+.cert {
+  font-family: var(--fm); font-size: .6rem; padding: .25rem .6rem;
+  border: 1px solid var(--sage-l); color: var(--forest3);
+  background: var(--sage-bg); letter-spacing: .04em;
+}
+.sk-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .45rem; }
+.sk-chip {
+  font-family: var(--fb); font-size: .82rem; font-weight: 300;
+  color: var(--stone); padding: .55rem .9rem;
+  border: 1px solid var(--rule); background: var(--bg);
+  display: flex; align-items: center; gap: .6rem;
+  transition: border-color .2s, background .2s, color .2s;
+}
+.sk-chip:hover { border-color: var(--sage); background: var(--sage-bg); color: var(--forest); }
+.sk-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--sage); flex-shrink: 0; }
+.edu-block { margin-top: 2rem; display: flex; flex-direction: column; gap: .45rem; }
+.edu-card {
+  border: 1px solid var(--rule); background: var(--bg);
+  padding: 1rem 1.2rem 1rem 1.6rem; position: relative;
+}
+.edu-card::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px; background: var(--forest3);
+}
+.edu-deg { font-family: var(--fp); font-size: 1rem; font-weight: 600; color: var(--ink); margin-bottom: .18rem; }
+.edu-uni { font-family: var(--fm); font-size: .65rem; color: var(--sage); letter-spacing: .04em; }
+.edu-yr { font-family: var(--fm); font-size: .6rem; color: var(--stone2); margin-top: .12rem; }
+
+/* ── EXPERIENCE ── */
+#experience { background: var(--bg2); }
+.exp-list { display: flex; flex-direction: column; }
+.exp {
+  display: grid; grid-template-columns: 190px 1fr; gap: 3rem;
+  padding: 2.2rem 0; border-bottom: 1px solid var(--rule);
+  opacity: 0; transform: translateY(14px);
+  transition: opacity .55s, transform .55s;
+}
+.exp.vis { opacity: 1; transform: translateY(0); }
+.exp-date {
+  font-family: var(--fm); font-size: .68rem; color: var(--stone2);
+  letter-spacing: .04em; line-height: 1.8; padding-top: .3rem;
+}
+.exp-period { display: block; color: var(--stone); font-weight: 500; margin-bottom: .15rem; }
+.exp-co {
+  font-family: var(--fp); font-size: 1.5rem; font-weight: 600;
+  color: var(--ink); margin-bottom: .2rem;
+  display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; letter-spacing: -.01em;
+}
+.curr {
+  font-family: var(--fm); font-size: .54rem; color: var(--white);
+  background: var(--forest3); padding: .12rem .42rem; letter-spacing: .08em;
+}
+.exp-role { font-family: var(--fm); font-size: .7rem; color: var(--sage); letter-spacing: .06em; text-transform: uppercase; margin-bottom: .65rem; }
+.exp-body { font-size: .88rem; color: var(--stone); line-height: 1.8; font-weight: 300; }
+.exp-tags { margin-top: .75rem; display: flex; flex-wrap: wrap; gap: .28rem; }
+.etag {
+  font-family: var(--fm); font-size: .58rem; padding: .15rem .45rem;
+  background: var(--bg3); color: var(--stone2);
+  border: 1px solid var(--rule2); letter-spacing: .04em;
+}
+
+/* ── PROJECTS ── */
+#work { background: var(--white); }
+.proj-note {
+  font-family: var(--fm); font-size: .67rem; color: var(--stone2);
+  letter-spacing: .07em; text-transform: uppercase;
+  margin-bottom: 2.5rem; margin-top: -1.5rem;
+}
+.cards {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1px; background: var(--rule);
+}
+.card {
+  background: var(--white); padding: 2.4rem;
+  position: relative; overflow: hidden; cursor: pointer;
+  opacity: 0; transform: translateY(18px);
+  transition: opacity .5s, transform .5s, background .22s;
+}
+.card.vis { opacity: 1; transform: translateY(0); }
+.card:hover { background: var(--bg); }
+.card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(to right, var(--forest3), var(--sage-l), transparent);
+  opacity: 0; transition: opacity .25s;
+}
+.card:hover::before { opacity: 1; }
+.card.feat { grid-column: span 2; }
+.c-label {
+  font-family: var(--fm); font-size: .6rem; color: var(--sage);
+  letter-spacing: .14em; text-transform: uppercase; margin-bottom: 1.1rem;
+  display: flex; align-items: center; gap: .5rem;
+}
+.c-label::before { content: ''; display: inline-block; width: 14px; height: 1px; background: var(--sage); }
+.c-arr {
+  position: absolute; top: 1.8rem; right: 1.8rem; font-size: .9rem;
+  color: var(--forest3); opacity: 0; transform: translate(-4px, 4px);
+  transition: opacity .2s, transform .2s;
+}
+.card:hover .c-arr { opacity: 1; transform: translate(0, 0); }
+.c-viz { margin: .8rem 0 1.8rem; height: 130px; }
+.c-title {
+  font-family: var(--fp); font-size: 1.7rem; font-weight: 600;
+  font-style: italic; letter-spacing: -.01em; margin-bottom: .5rem; color: var(--ink);
+}
+.ph {
+  font-family: var(--fm); font-size: .65rem; color: var(--stone2);
+  border: 1px dashed var(--rule2); padding: .5rem .8rem;
+  margin-bottom: 1.3rem; line-height: 1.55; background: var(--bg);
+}
+.c-tags { display: flex; flex-wrap: wrap; gap: .3rem; }
+.tag {
+  font-family: var(--fm); font-size: .6rem; padding: .18rem .48rem;
+  background: var(--bg2); color: var(--stone2); border: 1px solid var(--rule); letter-spacing: .04em;
+}
+.proj-kpi { display: flex; gap: 2rem; flex-shrink: 0; }
+.kpi { text-align: right; }
+.kpi-n { font-family: var(--fp); font-size: 2rem; font-weight: 600; color: var(--forest3); line-height: 1; }
+.kpi-l { font-family: var(--fm); font-size: .57rem; color: var(--stone2); letter-spacing: .06em; text-transform: uppercase; }
+
+/* ── CASE STUDIES ── */
+#cases { background: var(--bg2); }
+.case-list { display: flex; flex-direction: column; }
+.case {
+  display: grid; grid-template-columns: 80px 1fr auto;
+  gap: 2.5rem; align-items: start;
+  padding: 2.2rem 0; border-bottom: 1px solid var(--rule);
+  opacity: 0; transform: translateX(-16px);
+  transition: opacity .5s, transform .5s;
+}
+.case.vis { opacity: 1; transform: translateX(0); }
+.case-num {
+  font-family: var(--fp); font-size: 3.2rem; font-weight: 700;
+  font-style: italic; color: var(--rule2); line-height: 1; padding-top: .15rem;
+}
+.case-title {
+  font-family: var(--fp); font-size: 1.5rem; font-weight: 600;
+  font-style: italic; letter-spacing: -.01em; margin-bottom: .4rem; color: var(--ink);
+}
+.case-body { font-size: .875rem; color: var(--stone); line-height: 1.78; font-weight: 300; max-width: 560px; }
+.case-ph {
+  font-family: var(--fm); font-size: .65rem; color: var(--stone2);
+  border: 1px dashed var(--rule2); padding: .38rem .65rem;
+  margin-top: .7rem; display: inline-block; background: var(--bg);
+}
+.case-btn {
+  display: inline-flex; align-items: center; gap: .38rem;
+  font-family: var(--fm); font-size: .65rem; color: var(--stone);
+  text-decoration: none; letter-spacing: .06em; text-transform: uppercase;
+  border: 1px solid var(--rule2); padding: .5rem 1rem;
+  background: var(--white); white-space: nowrap; transition: all .22s;
+}
+.case-btn:hover { border-color: var(--forest3); color: var(--forest); background: var(--sage-bg); }
+
+/* ── CONTACT ── */
+#contact { background: var(--forest); padding: 7rem 2.8rem; }
+.contact-wrap { display: grid; grid-template-columns: 1fr 320px; gap: 5rem; align-items: center; }
+.ct-tag { font-family: var(--fm); font-size: .68rem; color: var(--sage-l); letter-spacing: .16em; text-transform: uppercase; margin-bottom: 1.4rem; }
+.ct-head {
+  font-family: var(--fp); font-size: clamp(2.8rem, 6vw, 5.5rem);
+  font-weight: 700; font-style: italic; color: var(--white);
+  line-height: .92; letter-spacing: -.02em; margin-bottom: 1.6rem;
+}
+.ct-head em { color: var(--sage-l); display: block; font-style: italic; }
+.ct-sub { color: rgba(255,255,255,.42); font-size: .92rem; font-weight: 300; line-height: 1.85; max-width: 420px; }
+.ct-links { display: flex; flex-direction: column; gap: .6rem; }
+.ct-link {
+  display: flex; align-items: center; gap: .6rem;
+  font-family: var(--fb); font-size: .85rem; font-weight: 300;
+  color: rgba(255,255,255,.45); text-decoration: none;
+  padding: .7rem 1.1rem; border: 1px solid rgba(255,255,255,.08);
+  transition: all .22s;
+}
+.ct-link:hover { color: var(--sage-l); border-color: rgba(168,196,182,.3); background: rgba(255,255,255,.04); }
+.ct-link-icon { font-family: var(--fm); font-size: .62rem; color: var(--sage); width: 18px; flex-shrink: 0; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--forest2); border-top: 1px solid rgba(255,255,255,.06);
+  padding: 1.3rem 2.8rem; display: flex; justify-content: space-between;
+  align-items: center; flex-wrap: wrap; gap: .5rem; position: relative; z-index: 1;
+}
+.f-copy { font-family: var(--fm); font-size: .62rem; color: rgba(255,255,255,.22); letter-spacing: .05em; }
+
+/* ── KEYFRAMES ── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tick   { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--sage-l); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  #hero { grid-template-columns: 1fr; }
+  .hero-panel { display: none; }
+  .hero-main::after { display: none; }
+  .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .card.feat { grid-column: span 1; }
+  .exp { grid-template-columns: 1fr; gap: .6rem; }
+  .exp-date { border-bottom: 1px solid var(--rule); padding-bottom: .5rem; }
+  .case { grid-template-columns: 52px 1fr; gap: 1rem; }
+  .case-btn { display: none; }
+  nav { padding: .85rem 1.4rem; }
+  .nav-links { gap: 1.2rem; }
+  section { padding: 4rem 1.4rem; }
+  #contact { padding: 5rem 1.4rem; }
+  .contact-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Gaurav Tiwari</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#work">Projects</a></li>
+    <li><a href="#cases">Cases</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:gaurav.tiwari12197@gmail.com" class="nav-cta">Get in touch</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-main">
+    <div class="hero-tag">Data &amp; Business Analyst &nbsp;·&nbsp; Dublin, Ireland</div>
+    <h1 class="hero-name">Gaurav<em>Tiwari.</em></h1>
+    <div class="hero-rule"></div>
+    <p class="hero-sub">Turning raw data into revenue decisions. Specialising in Revenue Ops, BI dashboards, SQL pipelines, and predictive analytics — 7+ years across EdTech, AI, and Sales Operations.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-n"><span data-count="7">0</span><sup>+</sup></span>
+        <span class="stat-l">Years Experience</span>
+      </div>
+      <div class="stat">
+        <span class="stat-n" data-count="5">0</span>
+        <span class="stat-l">Certifications</span>
+      </div>
+      <div class="stat">
+        <span class="stat-n" data-count="3">0</span>
+        <span class="stat-l">Industries</span>
+      </div>
+      <div class="stat">
+        <span class="stat-n" data-count="8">0</span>
+        <span class="stat-l">Tools Mastered</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-panel">
+    <div>
+      <div class="panel-status">Open to work</div>
+      <div class="panel-roles">Data Analyst<br>BI Analyst<br>Revenue Operations</div>
+      <div class="panel-loc">Location</div>
+      <div class="panel-loc-val">Dublin, Ireland<br><span style="font-size:.78rem;color:rgba(255,255,255,.28)">On-site · Hybrid · Remote</span></div>
+      <div class="panel-contact-links">
+        <a href="mailto:gaurav.tiwari12197@gmail.com" class="panel-link"><span>✉</span> gaurav.tiwari12197@gmail.com</a>
+        <a href="https://www.linkedin.com/in/gauravtiwari12" target="_blank" class="panel-link"><span>in</span> linkedin.com/in/gauravtiwari12</a>
+        <a href="tel:+353899885700" class="panel-link"><span>✆</span> +353 89 988 5700</a>
+      </div>
+    </div>
+    <div style="font-family:var(--fm);font-size:.58rem;color:rgba(255,255,255,.18);letter-spacing:.08em;text-transform:uppercase" id="panel-time">
+      Dublin Time
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner" id="ticker"></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-hd">
+    <span class="sec-n">01 /</span>
+    <h2 class="sec-t">About</h2>
+    <span class="sec-rule"></span>
+  </div>
+  <div class="about-grid">
+    <div>
+      <div class="bio">
+        <p>I'm <strong>Gaurav Tiwari</strong> — a Data &amp; Business Analyst based in <strong>Dublin, Ireland</strong> with 7+ years of experience in Sales Operations, Revenue Ops, and Business Intelligence. Currently completing an <strong>MSc in Business Analytics at University College Dublin</strong> while working as an Analytics Member at <strong>RevOps Co-op</strong>.</p>
+        <br>
+        <p>My work sits at the crossroads of <strong>data engineering and commercial impact</strong> — building SQL pipelines, BI dashboards, and predictive models that drive real GTM and revenue decisions. I've worked in EdTech (upGrad, BYJU'S), AI startups, and now Revenue Operations in the Irish tech ecosystem.</p>
+        <br>
+        <p>Technical stack: <strong>SQL · Python · Power BI · Tableau · Looker Studio · Salesforce · Alteryx · AWS · Azure SQL · ETL</strong>.</p>
+      </div>
+      <div class="certs">
+        <span class="cert">✓ Alteryx Designer Core</span>
+        <span class="cert">✓ SQL Gold Badge</span>
+        <span class="cert">✓ Google Data Analytics</span>
+        <span class="cert">✓ MTA: HTML5 Dev</span>
+        <span class="cert">✓ Forward Program</span>
+      </div>
+    </div>
+    <div>
+      <div class="sk-grid">
+        <div class="sk-chip"><span class="sk-dot"></span>SQL / Azure SQL</div>
+        <div class="sk-chip"><span class="sk-dot"></span>Power BI</div>
+        <div class="sk-chip"><span class="sk-dot"></span>Tableau</div>
+        <div class="sk-chip"><span class="sk-dot"></span>Looker Studio</div>
+        <div class="sk-chip"><span class="sk-dot"></span>Python · Pandas</div>
+        <div class="sk-chip"><span class="sk-dot"></span>Revenue Ops / GTM</div>
+        <div class="sk-chip"><span class="sk-dot"></span>Salesforce CRM</div>
+        <div class="sk-chip"><span class="sk-dot"></span>Alteryx / ETL</div>
+        <div class="sk-chip"><span class="sk-dot"></span>AWS · Azure Cloud</div>
+        <div class="sk-chip"><span class="sk-dot"></span>Predictive Analytics</div>
+      </div>
+      <div class="edu-block">
+        <div class="edu-card">
+          <div class="edu-deg">MSc Business Analytics</div>
+          <div class="edu-uni">University College Dublin</div>
+          <div class="edu-yr">2024 — 2025</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-deg">BE Computer Science</div>
+          <div class="edu-uni">RGPV University</div>
+          <div class="edu-yr">2014 — 2018</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-hd">
+    <span class="sec-n">02 /</span>
+    <h2 class="sec-t">Experience</h2>
+    <span class="sec-rule"></span>
+  </div>
+  <div class="exp-list">
+
+    <div class="exp">
+      <div class="exp-date">
+        <span class="exp-period">Aug 2025 — Present</span>
+        10 months · Dublin
+      </div>
+      <div>
+        <div class="exp-co">RevOps Co-op <span class="curr">Current</span></div>
+        <div class="exp-role">Analytics Member</div>
+        <p class="exp-body">Working within the Revenue Operations community in Dublin, applying BI and data analytics to support GTM strategy, pipeline visibility, and revenue performance reporting. Drop your key contributions and metrics here once you share your project details.</p>
+        <div class="exp-tags"><span class="etag">Revenue Ops</span><span class="etag">GTM</span><span class="etag">BI</span><span class="etag">Google Analytics</span></div>
+      </div>
+    </div>
+
+    <div class="exp">
+      <div class="exp-date">
+        <span class="exp-period">Apr 2025 — Aug 2025</span>
+        5 months · Dublin
+      </div>
+      <div>
+        <div class="exp-co">Decision Analytics AI</div>
+        <div class="exp-role">Data Analyst Intern</div>
+        <p class="exp-body">Supported data analytics and BI delivery at an AI-focused firm in Dublin. Delivered analytical reporting, data pipeline work, and model outputs in a fast-paced environment. Add your actual deliverables and impact once you share them.</p>
+        <div class="exp-tags"><span class="etag">Python</span><span class="etag">SQL</span><span class="etag">ML</span><span class="etag">Data Analysis</span></div>
+      </div>
+    </div>
+
+    <div class="exp">
+      <div class="exp-date">
+        <span class="exp-period">Jan 2020 — Sep 2024</span>
+        4 yrs 9 mo · India
+      </div>
+      <div>
+        <div class="exp-co">upGrad</div>
+        <div class="exp-role">Senior Analyst — Sales Operations &amp; Business Analytics</div>
+        <p class="exp-body">Led data and analytics within Sales Operations at one of India's largest EdTech platforms. Delivered reporting, forecasting, funnel analytics, and CRM insights supporting a high-velocity B2C sales organisation. Share your key projects here — this is your most impactful role.</p>
+        <div class="exp-tags"><span class="etag">Salesforce</span><span class="etag">SQL</span><span class="etag">Power BI</span><span class="etag">Tableau</span><span class="etag">Alteryx</span><span class="etag">Excel</span><span class="etag">Sales Ops</span><span class="etag">ETL</span></div>
+      </div>
+    </div>
+
+    <div class="exp">
+      <div class="exp-date">
+        <span class="exp-period">Nov 2018 — Dec 2019</span>
+        1 yr 2 mo
+      </div>
+      <div>
+        <div class="exp-co">BYJU'S</div>
+        <div class="exp-role">Analyst — Sales Operations &amp; Business Analytics</div>
+        <p class="exp-body">Supported sales operations analytics at BYJU's — performance dashboards, funnel reporting, and data-driven sales strategy. Developed foundational expertise in CRM data, sales metrics, and BI tooling at scale.</p>
+        <div class="exp-tags"><span class="etag">SQL</span><span class="etag">Excel</span><span class="etag">CRM</span><span class="etag">Reporting</span></div>
+      </div>
+    </div>
+
+    <div class="exp">
+      <div class="exp-date">
+        <span class="exp-period">Jan 2018 — Apr 2018</span>
+        Bengaluru, India
+      </div>
+      <div>
+        <div class="exp-co">BYJU'S</div>
+        <div class="exp-role">Business Development Intern</div>
+        <p class="exp-body">Started career in business development at BYJU's — early exposure to sales data, pipeline tracking, and market analysis in a high-growth EdTech startup.</p>
+        <div class="exp-tags"><span class="etag">Business Development</span><span class="etag">Data</span><span class="etag">EdTech</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="work">
+  <div class="sec-hd" style="margin-bottom:1.2rem">
+    <span class="sec-n">03 /</span>
+    <h2 class="sec-t">Dashboards &amp; Projects</h2>
+    <span class="sec-rule"></span>
+  </div>
+  <p class="proj-note">// 3 featured builds — add your real project details to bring these to life</p>
+  <div class="cards">
+
+    <!-- FEATURED -->
+    <div class="card feat">
+      <div class="c-label">Featured Project</div>
+      <span class="c-arr">↗</span>
+      <div class="c-viz">
+        <svg viewBox="0 0 700 130" xmlns="http://www.w3.org/2000/svg" width="100%" height="130">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3d6456" stop-opacity=".15"/>
+              <stop offset="100%" stop-color="#3d6456" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <line x1="0" y1="32" x2="700" y2="32" stroke="#e8e4db" stroke-width="1"/>
+          <line x1="0" y1="70" x2="700" y2="70" stroke="#e8e4db" stroke-width="1"/>
+          <line x1="0" y1="108" x2="700" y2="108" stroke="#e8e4db" stroke-width="1"/>
+          <path d="M0,106 L100,92 L200,79 L300,62 L380,72 L460,46 L560,27 L700,11 L700,130 L0,130Z" fill="url(#g1)"/>
+          <polyline points="0,106 100,92 200,79 300,62 380,72 460,46 560,27 700,11" fill="none" stroke="#3d6456" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="300" cy="62" r="4" fill="#7a9e8e"/>
+          <circle cx="460" cy="46" r="4" fill="#7a9e8e"/>
+          <circle cx="700" cy="11" r="5" fill="#3d6456"/>
+          <text x="350" y="56" fill="#ccc9c0" font-size="11" font-family="Georgia,serif" text-anchor="middle" font-style="italic">Add your best project to fill this card</text>
+        </svg>
+      </div>
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:2rem;flex-wrap:wrap;margin-bottom:.7rem">
+        <h3 class="c-title" style="margin-bottom:0">Your Featured Project</h3>
+        <div class="proj-kpi">
+          <div class="kpi"><div class="kpi-n">—%</div><div class="kpi-l">Efficiency Gain</div></div>
+          <div class="kpi"><div class="kpi-n">—K</div><div class="kpi-l">Rows Processed</div></div>
+        </div>
+      </div>
+      <div class="ph">📌 Hero card — add your best dashboard or analysis. Name the problem it solved, tools used, and the measurable outcome (e.g. "Reduced reporting time by 60%").</div>
+      <div class="c-tags"><span class="tag">Power BI</span><span class="tag">Tableau</span><span class="tag">SQL</span><span class="tag">Looker Studio</span></div>
+    </div>
+
+    <!-- PROJECT 2 -->
+    <div class="card">
+      <div class="c-label">Project 2</div>
+      <span class="c-arr">↗</span>
+      <div class="c-viz">
+        <svg viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg" width="100%" height="130">
+          <rect x="8"  y="87" width="26" height="42" fill="#3d6456" opacity=".18" rx="1"/>
+          <rect x="46" y="63" width="26" height="66" fill="#3d6456" opacity=".30" rx="1"/>
+          <rect x="84" y="36" width="26" height="93" fill="#3d6456" opacity=".48" rx="1"/>
+          <rect x="122" y="52" width="26" height="77" fill="#3d6456" opacity=".35" rx="1"/>
+          <rect x="160" y="16" width="26" height="113" fill="#3d6456" opacity=".65" rx="1"/>
+          <rect x="198" y="40" width="26" height="89" fill="#3d6456" opacity=".40" rx="1"/>
+          <rect x="236" y="62" width="26" height="67" fill="#3d6456" opacity=".25" rx="1"/>
+          <line x1="0" y1="129" x2="300" y2="129" stroke="#e8e4db" stroke-width="1"/>
+          <text x="150" y="12" fill="#ccc9c0" font-size="9" font-family="Georgia,serif" text-anchor="middle" font-style="italic">Project 2 — add details</text>
+        </svg>
+      </div>
+      <h3 class="c-title">Second Project</h3>
+      <div class="ph">📌 Add project name, the dataset or business context, your approach, and measurable outcome.</div>
+      <div class="c-tags"><span class="tag">SQL</span><span class="tag">Alteryx</span><span class="tag">Python</span></div>
+    </div>
+
+    <!-- PROJECT 3 -->
+    <div class="card">
+      <div class="c-label">Project 3</div>
+      <span class="c-arr">↗</span>
+      <div class="c-viz">
+        <svg viewBox="0 0 280 130" xmlns="http://www.w3.org/2000/svg" width="100%" height="130">
+          <rect x="0"   y="2"  width="38" height="30" fill="#3d6456" opacity=".10" rx="2"/>
+          <rect x="44"  y="2"  width="38" height="30" fill="#3d6456" opacity=".28" rx="2"/>
+          <rect x="88"  y="2"  width="38" height="30" fill="#3d6456" opacity=".55" rx="2"/>
+          <rect x="132" y="2"  width="38" height="30" fill="#3d6456" opacity=".16" rx="2"/>
+          <rect x="176" y="2"  width="38" height="30" fill="#3d6456" opacity=".75" rx="2"/>
+          <rect x="220" y="2"  width="38" height="30" fill="#3d6456" opacity=".40" rx="2"/>
+          <rect x="0"   y="38" width="38" height="30" fill="#3d6456" opacity=".48" rx="2"/>
+          <rect x="44"  y="38" width="38" height="30" fill="#3d6456" opacity=".06" rx="2"/>
+          <rect x="88"  y="38" width="38" height="30" fill="#3d6456" opacity=".25" rx="2"/>
+          <rect x="132" y="38" width="38" height="30" fill="#3d6456" opacity=".82" rx="2"/>
+          <rect x="176" y="38" width="38" height="30" fill="#3d6456" opacity=".12" rx="2"/>
+          <rect x="220" y="38" width="38" height="30" fill="#3d6456" opacity=".44" rx="2"/>
+          <text x="140" y="96" fill="#ccc9c0" font-size="9" font-family="Georgia,serif" text-anchor="middle" font-style="italic">Project 3 — add details</text>
+        </svg>
+      </div>
+      <h3 class="c-title">Third Project</h3>
+      <div class="ph">📌 Academic or personal project works well here — UCD thesis, a Kaggle analysis, or a Salesforce CRM report.</div>
+      <div class="c-tags"><span class="tag">AWS</span><span class="tag">Salesforce</span><span class="tag">Excel</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="cases">
+  <div class="sec-hd">
+    <span class="sec-n">04 /</span>
+    <h2 class="sec-t">Case Studies</h2>
+    <span class="sec-rule"></span>
+  </div>
+  <div class="case-list">
+
+    <div class="case">
+      <span class="case-num">01</span>
+      <div>
+        <h3 class="case-title">upGrad — Sales Operations</h3>
+        <p class="case-body">You spent nearly 5 years at upGrad leading Sales Ops analytics. This is your deepest story — what was the biggest problem you solved? What did you build, what data did you use, and what was the measurable business impact? Recruiters love specific numbers here.</p>
+        <div class="case-ph">📌 Awaiting your project details</div>
+      </div>
+      <a href="#" class="case-btn">Read Case →</a>
+    </div>
+
+    <div class="case">
+      <span class="case-num">02</span>
+      <div>
+        <h3 class="case-title">RevOps / Decision Analytics AI</h3>
+        <p class="case-body">Your two Dublin-based roles are highly relevant to Irish and European employers. Even a well-explained internship project with quantified results lands very well. What dashboards, models, or pipelines did you ship?</p>
+        <div class="case-ph">📌 Awaiting your project details</div>
+      </div>
+      <a href="#" class="case-btn">Read Case →</a>
+    </div>
+
+    <div class="case">
+      <span class="case-num">03</span>
+      <div>
+        <h3 class="case-title">UCD MSc Business Analytics</h3>
+        <p class="case-body">MSc projects — especially thesis or capstone work involving real datasets, predictive modelling, or business-focused recommendations — are worth showcasing as a standalone case study. Did you work with a company dataset or produce a research output?</p>
+        <div class="case-ph">📌 Awaiting your project details</div>
+      </div>
+      <a href="#" class="case-btn">Read Case →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div>
+      <div class="ct-tag">Open to new opportunities — Dublin &amp; Remote</div>
+      <h2 class="ct-head">Let's<em>Work Together.</em></h2>
+      <p class="ct-sub">Looking for Data Analyst, BI Analyst, or Revenue Operations roles. Based in Dublin — open to on-site, hybrid, or fully remote.</p>
+    </div>
+    <div class="ct-links">
+      <a href="mailto:gaurav.tiwari12197@gmail.com" class="ct-link">
+        <span class="ct-link-icon">✉</span> gaurav.tiwari12197@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/gauravtiwari12" target="_blank" class="ct-link">
+        <span class="ct-link-icon">in</span> linkedin.com/in/gauravtiwari12
+      </a>
+      <a href="tel:+353899885700" class="ct-link">
+        <span class="ct-link-icon">✆</span> +353 89 988 5700
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="f-copy">© 2025 Gaurav Tiwari — Data &amp; Business Analyst · Dublin, Ireland</span>
+  <span class="f-copy" id="ft"></span>
+</footer>
+
+<script>
+const tickers = [
+  {l:'SQL',v:'Gold Badge'},{l:'Power BI',v:'Advanced'},{l:'Tableau',v:'Advanced'},
+  {l:'Alteryx',v:'Core Certified'},{l:'Google Analytics',v:'Professional'},
+  {l:'Looker Studio',v:'Expert'},{l:'Python',v:'Analytics'},{l:'Revenue Ops',v:'GTM'},
+  {l:'Salesforce',v:'CRM Analytics'},{l:'UCD',v:'MSc Business Analytics'},
+  {l:'AWS · Azure SQL',v:'Cloud Data'},{l:'ETL Pipelines',v:'Advanced'},
+];
+const tEl = document.getElementById('ticker');
+tEl.innerHTML = [...tickers,...tickers]
+  .map(x => `<span class="t-item"><span>${x.l}</span><span class="t-sep">·</span><span class="t-val">${x.v}</span></span>`)
+  .join('');
+
+function count(el, n) {
+  const dur = 1500, s = Date.now();
+  (function run() {
+    const p = Math.min((Date.now()-s)/dur, 1), e = 1 - Math.pow(1-p, 3);
+    el.textContent = Math.round(e * n);
+    if (p < 1) requestAnimationFrame(run);
+  })();
+}
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    if (el.classList.contains('card') || el.classList.contains('case') || el.classList.contains('exp'))
+      el.classList.add('vis');
+    if (el.classList.contains('hero-stats'))
+      el.querySelectorAll('[data-count]').forEach(x => count(x, +x.dataset.count));
+    io.unobserve(el);
+  });
+}, { threshold: .12 });
+
+document.querySelectorAll('.card,.case,.exp,.hero-stats').forEach(el => io.observe(el));
+document.querySelectorAll('.card').forEach((c,i) => c.style.transitionDelay = i*.08 + 's');
+document.querySelectorAll('.case,.exp').forEach((c,i) => c.style.transitionDelay = i*.09 + 's');
+
+const ft = document.getElementById('ft');
+const pt = document.getElementById('panel-time');
+function tick() {
+  const t = new Date().toLocaleTimeString('en-IE', {hour:'2-digit',minute:'2-digit',second:'2-digit',timeZoneName:'short'});
+  if (ft) ft.textContent = t;
+  if (pt) pt.textContent = 'Dublin · ' + t;
+}
+tick();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>
