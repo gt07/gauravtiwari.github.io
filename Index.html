@@ -41,7 +41,7 @@ body { background: var(--bg); color: var(--ink); font-family: var(--fb); font-si
 body::before {
   content: '';
   position: fixed; inset: 0; pointer-events: none; z-index: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4'%3E%3C/feTurbulence%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
   opacity: 1;
 }
 
@@ -496,9 +496,9 @@ footer {
   <div class="about-grid">
     <div>
       <div class="bio">
-        <p>I'm <strong>Gaurav Tiwari</strong> — a Data &amp; Business Analyst based in <strong>Dublin, Ireland</strong> with 7+ years of experience in Sales Operations, Revenue Ops, and Business Intelligence. Currently completing an <strong>MSc in Business Analytics at University College Dublin</strong> while working as an Analytics Member at <strong>RevOps Co-op</strong>.</p>
+        <p>I'm <strong>Gaurav Tiwari</strong> — a Data &amp; Business Analyst based in <strong>Dublin, Ireland</strong> with 7+ years of experience in Sales Operations, Revenue Ops, and Business Intelligence.</p>
         <br>
-        <p>My work sits at the crossroads of <strong>data engineering and commercial impact</strong> — building SQL pipelines, BI dashboards, and predictive models that drive real GTM and revenue decisions. I've worked in EdTech (upGrad, BYJU'S), AI startups, and now Revenue Operations in the Irish tech ecosystem.</p>
+        <p>My work sits at the crossroads of <strong>data engineering and commercial impact</strong> — building SQL pipelines, BI dashboards, and predictive models that drive real GTM and revenue decisions for high-growth companies.</p>
         <br>
         <p>Technical stack: <strong>SQL · Python · Power BI · Tableau · Looker Studio · Salesforce · Alteryx · AWS · Azure SQL · ETL</strong>.</p>
       </div>
@@ -556,7 +556,7 @@ footer {
       <div>
         <div class="exp-co">RevOps Co-op <span class="curr">Current</span></div>
         <div class="exp-role">Analytics Member</div>
-        <p class="exp-body">Working within the Revenue Operations community in Dublin, applying BI and data analytics to support GTM strategy, pipeline visibility, and revenue performance reporting. Drop your key contributions and metrics here once you share your project details.</p>
+        <p class="exp-body">Working within the Revenue Operations community in Dublin, applying BI and data analytics to support GTM strategy, pipeline visibility, and revenue performance reporting. Dashboard development and predictive modelling.</p>
         <div class="exp-tags"><span class="etag">Revenue Ops</span><span class="etag">GTM</span><span class="etag">BI</span><span class="etag">Google Analytics</span></div>
       </div>
     </div>
@@ -569,7 +569,7 @@ footer {
       <div>
         <div class="exp-co">Decision Analytics AI</div>
         <div class="exp-role">Data Analyst Intern</div>
-        <p class="exp-body">Supported data analytics and BI delivery at an AI-focused firm in Dublin. Delivered analytical reporting, data pipeline work, and model outputs in a fast-paced environment. Add your actual deliverables and impact once you share them.</p>
+        <p class="exp-body">Supported data analytics and BI delivery at an AI-focused firm in Dublin. Delivered analytical reporting, data pipeline work, and model outputs in a fast-paced environment.</p>
         <div class="exp-tags"><span class="etag">Python</span><span class="etag">SQL</span><span class="etag">ML</span><span class="etag">Data Analysis</span></div>
       </div>
     </div>
@@ -582,8 +582,8 @@ footer {
       <div>
         <div class="exp-co">upGrad</div>
         <div class="exp-role">Senior Analyst — Sales Operations &amp; Business Analytics</div>
-        <p class="exp-body">Led data and analytics within Sales Operations at one of India's largest EdTech platforms. Delivered reporting, forecasting, funnel analytics, and CRM insights supporting a high-velocity B2C sales organisation. Share your key projects here — this is your most impactful role.</p>
-        <div class="exp-tags"><span class="etag">Salesforce</span><span class="etag">SQL</span><span class="etag">Power BI</span><span class="etag">Tableau</span><span class="etag">Alteryx</span><span class="etag">Excel</span><span class="etag">Sales Ops</span><span class="etag">ETL</span></div>
+        <p class="exp-body">Led data and analytics within Sales Operations at one of India's largest EdTech platforms. Delivered reporting, forecasting, funnel analytics, and CRM insights supporting a 200-person sales org.</p>
+        <div class="exp-tags"><span class="etag">Salesforce</span><span class="etag">SQL</span><span class="etag">Power BI</span><span class="etag">Tableau</span><span class="etag">Alteryx</span><span class="etag">Python</span></div>
       </div>
     </div>
 
@@ -595,7 +595,7 @@ footer {
       <div>
         <div class="exp-co">BYJU'S</div>
         <div class="exp-role">Analyst — Sales Operations &amp; Business Analytics</div>
-        <p class="exp-body">Supported sales operations analytics at BYJU's — performance dashboards, funnel reporting, and data-driven sales strategy. Developed foundational expertise in CRM data, sales metrics, and BI tooling at scale.</p>
+        <p class="exp-body">Supported sales operations analytics at BYJU'S — performance dashboards, funnel reporting, and data-driven sales strategy. Developed foundational expertise in CRM data, SQL, and business metrics.</p>
         <div class="exp-tags"><span class="etag">SQL</span><span class="etag">Excel</span><span class="etag">CRM</span><span class="etag">Reporting</span></div>
       </div>
     </div>
@@ -608,7 +608,7 @@ footer {
       <div>
         <div class="exp-co">BYJU'S</div>
         <div class="exp-role">Business Development Intern</div>
-        <p class="exp-body">Started career in business development at BYJU's — early exposure to sales data, pipeline tracking, and market analysis in a high-growth EdTech startup.</p>
+        <p class="exp-body">Started career in business development at BYJU'S — early exposure to sales data, pipeline tracking, and market analysis in a high-growth EdTech startup.</p>
         <div class="exp-tags"><span class="etag">Business Development</span><span class="etag">Data</span><span class="etag">EdTech</span></div>
       </div>
     </div>
@@ -724,7 +724,7 @@ footer {
       <span class="case-num">01</span>
       <div>
         <h3 class="case-title">upGrad — Sales Operations</h3>
-        <p class="case-body">You spent nearly 5 years at upGrad leading Sales Ops analytics. This is your deepest story — what was the biggest problem you solved? What did you build, what data did you use, and what was the measurable business impact? Recruiters love specific numbers here.</p>
+        <p class="case-body">You spent nearly 5 years at upGrad leading Sales Ops analytics. This is your deepest story — what was the biggest problem you solved? What did you build, what data did you use, and what was the impact?</p>
         <div class="case-ph">📌 Awaiting your project details</div>
       </div>
       <a href="#" class="case-btn">Read Case →</a>
@@ -734,7 +734,7 @@ footer {
       <span class="case-num">02</span>
       <div>
         <h3 class="case-title">RevOps / Decision Analytics AI</h3>
-        <p class="case-body">Your two Dublin-based roles are highly relevant to Irish and European employers. Even a well-explained internship project with quantified results lands very well. What dashboards, models, or pipelines did you ship?</p>
+        <p class="case-body">Your two Dublin-based roles are highly relevant to Irish and European employers. Even a well-explained internship project with quantified results lands very well. What data challenge did you tackle?</p>
         <div class="case-ph">📌 Awaiting your project details</div>
       </div>
       <a href="#" class="case-btn">Read Case →</a>
@@ -744,7 +744,7 @@ footer {
       <span class="case-num">03</span>
       <div>
         <h3 class="case-title">UCD MSc Business Analytics</h3>
-        <p class="case-body">MSc projects — especially thesis or capstone work involving real datasets, predictive modelling, or business-focused recommendations — are worth showcasing as a standalone case study. Did you work with a company dataset or produce a research output?</p>
+        <p class="case-body">MSc projects — especially thesis or capstone work involving real datasets, predictive modelling, or business-focused recommendations — are worth showcasing as a standalone case.</p>
         <div class="case-ph">📌 Awaiting your project details</div>
       </div>
       <a href="#" class="case-btn">Read Case →</a>
